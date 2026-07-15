@@ -8,7 +8,6 @@ import SwiftUI
   private let media: [MediaType]
 
   @State private var showImagePicker = false
-  @State private var showCamera = false
   @State private var showFileImporter = false
 
   @ViewBuilder private let label: () -> Label
@@ -80,15 +79,8 @@ import SwiftUI
           Image(systemName: "photo.on.rectangle")
         }
       }
-      Button {
-        showCamera.toggle()
-      } label: {
-        SwiftUI.Label {
-          Text(.imgly.localized(title(for: .take)))
-        } icon: {
-          Image(systemName: "camera")
-        }
-      }
+      // MEMILY PATCH (memily-1.77.1): "Take Photo or Video" removed —
+      // capture goes through Memily's own camera (the editor dock).
       Button {
         showFileImporter.toggle()
       } label: {
@@ -107,7 +99,6 @@ import SwiftUI
       maxSelectionCount: maxSelectionCount,
       onComplete: mediaCompletion,
     )
-    .imgly.camera(isPresented: $showCamera, media: media, onComplete: mediaCompletion)
     .imgly.assetFileUploader(isPresented: $showFileImporter, allowedContentTypes: media.map(\.contentType))
   }
 }

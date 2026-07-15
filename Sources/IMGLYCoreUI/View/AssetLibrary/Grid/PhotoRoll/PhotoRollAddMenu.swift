@@ -5,7 +5,6 @@ import UIKit
 
 struct PhotoRollAddMenu<Label: View>: View {
   @EnvironmentObject private var interactor: AnyAssetLibraryInteractor
-  @State private var showCamera = false
   @State private var showLimitedLibraryPicker = false
 
   private let media: [PhotoRollMediaType]
@@ -66,19 +65,11 @@ struct PhotoRollAddMenu<Label: View>: View {
         }
       }
 
-      Button {
-        showCamera.toggle()
-      } label: {
-        SwiftUI.Label {
-          Text(.imgly.localized(titleForCamera))
-        } icon: {
-          Image(systemName: "camera")
-        }
-      }
+      // MEMILY PATCH (memily-1.77.1): "Take Photo or Video" removed —
+      // capture goes through Memily's own camera (the editor dock).
     } label: {
       label()
     }
-    .imgly.camera(isPresented: $showCamera, media: media.map(\.mediaType), onComplete: mediaCompletion)
     .imgly.limitedLibraryPicker(isPresented: $showLimitedLibraryPicker, onComplete: PhotoRollAssetSource.refreshAssets)
   }
 }
